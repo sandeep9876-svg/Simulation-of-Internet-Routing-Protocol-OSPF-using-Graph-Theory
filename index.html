@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Routing Path Finder using Graph Theory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Vis.js -->
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+    <header class="hero panel">
+        <p class="hero-kicker">ADA Routing Simulator</p>
+        <h1>Simulation of Internet Routing Protocol (OSPF)</h1>
+        <p class="hero-subtitle">
+            Build weighted network topologies, trace shortest paths, and analyze routing behavior in a polished visual workspace.
+        </p>
+    </header>
+
+    <section class="control-grid">
+        <div class="control-section panel">
+            <div class="section-heading">
+                <p class="section-kicker">Graph Creation</p>
+                <h2>Build Network</h2>
+            </div>
+
+            <div class="input-group">
+                <label for="nodeName">Add Router Node</label>
+                <div class="field-row">
+                    <input type="text" id="nodeName" placeholder="Enter node name (e.g. N16)">
+                    <button class="btn btn-secondary" onclick="addNode()">Add Node</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="edgeFrom">Create Weighted Link</label>
+                <div class="field-grid field-grid-3">
+                    <input type="text" id="edgeFrom" placeholder="From node (e.g. N1)">
+                    <input type="text" id="edgeTo" placeholder="To node (e.g. N2)">
+                    <input type="number" id="weight" placeholder="Enter link weight">
+                </div>
+                <div class="button-row">
+                    <button class="btn btn-secondary" onclick="addEdge()">Add Edge</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-section panel">
+            <div class="section-heading">
+                <p class="section-kicker">Routing</p>
+                <h2>Shortest Path</h2>
+            </div>
+
+            <div class="input-group">
+                <label for="source">Source and Destination</label>
+                <div class="field-grid field-grid-2">
+                    <input type="text" id="source" placeholder="Enter source node (e.g. N1)">
+                    <input type="text" id="destination" placeholder="Enter destination node (e.g. N9)">
+                </div>
+                <div class="button-row">
+                    <button class="btn btn-primary" onclick="findPath()">Find Shortest Path</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-section panel">
+            <div class="section-heading">
+                <p class="section-kicker">Analysis</p>
+                <h2>Inspect Algorithms</h2>
+            </div>
+
+            <div class="input-group">
+                <label>Visualization Tools</label>
+                <div class="button-row">
+                    <button class="btn btn-secondary" onclick="animateSteps(document.getElementById('source').value)">Show Steps</button>
+                    <button class="btn btn-success" onclick="showMST()">Generate MST</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-section panel">
+            <div class="section-heading">
+                <p class="section-kicker">Utilities</p>
+                <h2>Workspace Controls</h2>
+            </div>
+
+            <div class="input-group">
+                <label>Quick Actions</label>
+                <div class="button-row">
+                    <button class="btn btn-accent" onclick="generateLargeGraph()">Generate Graph</button>
+                    <button class="btn btn-danger" onclick="resetGraph()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel network-panel">
+        <div class="panel-heading">
+            <p class="section-kicker">Visualization</p>
+            <h2>Network Topology</h2>
+        </div>
+        <div id="network"></div>
+    </section>
+
+    <section class="results-grid">
+        <div class="panel output-panel">
+            <div class="panel-heading">
+                <p class="section-kicker">Simulation Output</p>
+                <h2>Results Console</h2>
+            </div>
+            <pre id="output"></pre>
+        </div>
+
+        <div class="panel table-panel">
+            <div class="panel-heading">
+                <p class="section-kicker">Routing Table</p>
+                <h2>Distance Overview</h2>
+            </div>
+            <div class="table-wrapper">
+                <table id="table"></table>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel info info-panel">
+        <div class="panel-heading">
+            <p class="section-kicker">Algorithms</p>
+            <h2>Dijkstra (OSPF) and Prim (MST)</h2>
+        </div>
+        <p>
+            This project simulates internet routing using graph theory.
+            Routers are nodes and connections are weighted edges.
+            Dijkstra algorithm is used to find shortest path and Prim algorithm is used to build the minimum spanning tree.<br>
+            Dijkstra: O(V²) or O((V+E) log V)<br>
+            Prim: O(E log V)
+        </p>
+    </section>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
